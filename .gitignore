@@ -1,0 +1,24 @@
+# Credenciales - NUNCA subir al repositorio
+lambda/config.py
+.env
+*.env
+
+# ASK CLI state
+.ask/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDEs
+.vscode/settings.json
+.idea/
+*.swp

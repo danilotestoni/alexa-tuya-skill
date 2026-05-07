@@ -1,0 +1,186 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "mi lámpara",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": ["cancelar", "nada", "olvídalo"]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": ["ayuda", "qué puedo decir", "qué sabes hacer"]
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": ["para", "detente", "salir", "cerrar", "adiós"]
+        },
+        {
+          "name": "TurnOnIntent",
+          "slots": [
+            {
+              "name": "device_name",
+              "type": "LAMP_NAME"
+            }
+          ],
+          "samples": [
+            "enciende",
+            "enciende la luz",
+            "enciende la lámpara",
+            "pon la luz",
+            "luz encendida",
+            "on",
+            "enciende {device_name}",
+            "enciende la {device_name}",
+            "pon {device_name}",
+            "{device_name} on"
+          ]
+        },
+        {
+          "name": "TurnOffIntent",
+          "slots": [
+            {
+              "name": "device_name",
+              "type": "LAMP_NAME"
+            }
+          ],
+          "samples": [
+            "apaga",
+            "apaga la luz",
+            "apaga la lámpara",
+            "quita la luz",
+            "luz apagada",
+            "off",
+            "apaga {device_name}",
+            "apaga la {device_name}",
+            "{device_name} off"
+          ]
+        },
+        {
+          "name": "ControlLampIntent",
+          "slots": [
+            {
+              "name": "color",
+              "type": "COLOR_ES"
+            },
+            {
+              "name": "brightness",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "device_name",
+              "type": "LAMP_NAME"
+            }
+          ],
+          "samples": [
+            "pon el color {color}",
+            "pon color {color}",
+            "ponla en {color}",
+            "ponla de color {color}",
+            "cambia a {color}",
+            "color {color}",
+            "pon el brillo al {brightness} por ciento",
+            "pon el brillo a {brightness}",
+            "brillo al {brightness} por ciento",
+            "brillo {brightness}",
+            "al {brightness} por ciento",
+            "pon el color {color} al {brightness} por ciento",
+            "pon el color {color} y el brillo al {brightness} por ciento",
+            "pon el color {color} y brillo {brightness}",
+            "ponla en {color} al {brightness} por ciento",
+            "color {color} al {brightness} por ciento",
+            "{color} al {brightness} por ciento",
+            "baja el brillo a {brightness}",
+            "sube el brillo a {brightness}",
+            "pon {device_name} en color {color}",
+            "pon {device_name} en color {color} al {brightness} por ciento",
+            "pon {device_name} al {brightness} por ciento",
+            "pon {device_name} a {color} al {brightness} por ciento",
+            "{device_name} color {color}",
+            "{device_name} color {color} al {brightness} por ciento",
+            "{device_name} brillo {brightness}",
+            "{device_name} brillo al {brightness} por ciento",
+            "cambia {device_name} a {color}",
+            "cambia {device_name} a {color} al {brightness} por ciento"
+          ]
+        },
+        {
+          "name": "SetPresetIntent",
+          "slots": [
+            {
+              "name": "preset",
+              "type": "PRESET_NAME"
+            },
+            {
+              "name": "device_name",
+              "type": "LAMP_NAME"
+            }
+          ],
+          "samples": [
+            "modo {preset}",
+            "activa el modo {preset}",
+            "activa {preset}",
+            "pon el modo {preset}",
+            "quiero {preset}",
+            "pon modo {preset}",
+            "{device_name} modo {preset}",
+            "modo {preset} en {device_name}",
+            "activa el modo {preset} en {device_name}",
+            "activa {preset} en {device_name}",
+            "pon {device_name} en modo {preset}",
+            "pon modo {preset} en {device_name}",
+            "{device_name} en modo {preset}",
+            "modo {preset} para {device_name}"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "COLOR_ES",
+          "values": [
+            {"name": {"value": "rojo",      "synonyms": ["roja", "carmesí"]}},
+            {"name": {"value": "verde",     "synonyms": ["esmeralda"]}},
+            {"name": {"value": "azul",      "synonyms": ["azul oscuro"]}},
+            {"name": {"value": "amarillo",  "synonyms": ["amarilla", "dorado"]}},
+            {"name": {"value": "naranja",   "synonyms": ["anaranjado"]}},
+            {"name": {"value": "rosa",      "synonyms": ["rosado", "rosada", "rosa claro"]}},
+            {"name": {"value": "morado",    "synonyms": ["morada", "violeta", "púrpura", "purpura"]}},
+            {"name": {"value": "blanco",    "synonyms": ["blanca"]}},
+            {"name": {"value": "cian",      "synonyms": ["turquesa", "aguamarina"]}},
+            {"name": {"value": "magenta",   "synonyms": ["fucsia"]}},
+            {"name": {"value": "lima",      "synonyms": ["verde lima"]}},
+            {"name": {"value": "índigo",    "synonyms": ["indigo"]}},
+            {"name": {"value": "coral",     "synonyms": []}},
+            {"name": {"value": "lavanda",   "synonyms": ["lila"]}}
+          ]
+        },
+        {
+          "name": "PRESET_NAME",
+          "values": [
+            {"name": {"value": "cine",       "synonyms": ["película", "pelicula"]}},
+            {"name": {"value": "relax",      "synonyms": ["relajado", "tranquilo", "relajante"]}},
+            {"name": {"value": "trabajo",    "synonyms": ["oficina", "estudio", "concentración"]}},
+            {"name": {"value": "fiesta",     "synonyms": ["party", "celebración"]}},
+            {"name": {"value": "romántico",  "synonyms": ["romantico", "romance", "cena"]}},
+            {"name": {"value": "despertar",  "synonyms": ["mañana", "amanecer", "buenos días"]}},
+            {"name": {"value": "noche",      "synonyms": ["dormir", "nocturno", "buenas noches"]}},
+            {"name": {"value": "lectura",    "synonyms": ["leer", "libro"]}}
+          ]
+        }
+        {
+          "name": "LAMP_NAME",
+          "values": [
+            {"name": {"value": "lámpara derecha",      "synonyms": ["bombilla derecha", "la de la derecha", "derecha"]}},
+            {"name": {"value": "lámpara izquierda",    "synonyms": ["bombilla izquierda", "la de la izquierda", "izquierda"]}},
+            {"name": {"value": "lámpara del salón",    "synonyms": ["la del salón", "salón", "bombilla del salón"]}},
+            {"name": {"value": "lámpara del dormitorio", "synonyms": ["dormitorio", "habitación", "la del dormitorio"]}},
+            {"name": {"value": "lámpara de la cocina", "synonyms": ["cocina", "la de la cocina"]}},
+            {"name": {"value": "lámpara del baño",     "synonyms": ["baño", "la del baño"]}},
+            {"name": {"value": "lámpara del pasillo",  "synonyms": ["pasillo", "la del pasillo"]}},
+            {"name": {"value": "lámpara del escritorio", "synonyms": ["escritorio", "la del escritorio"]}}
+          ]
+        }
+      ]
+    }
+  }
+}

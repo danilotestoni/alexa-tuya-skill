@@ -1,0 +1,39 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "es-ES": {
+          "name": "Mi Lámpara Smart",
+          "summary": "Controla tu bombilla Tuya/Smart Life con ajustes combinados de brillo y color.",
+          "description": "Controla tu bombilla inteligente Tuya o Smart Life con comandos de voz avanzados. A diferencia de las rutinas de Alexa, puedes combinar múltiples ajustes en una sola orden: pon el color rojo al cincuenta por ciento, activa el modo cine, sube el brillo y mucho más.",
+          "examplePhrases": [
+            "Alexa, abre mi lámpara",
+            "pon el color rojo al cincuenta por ciento",
+            "modo relax"
+          ],
+          "keywords": [
+            "luz",
+            "lámpara",
+            "bombilla",
+            "tuya",
+            "smart life",
+            "color",
+            "brillo",
+            "hogar inteligente"
+          ]
+        }
+      },
+      "isAvailableWorldwide": false,
+      "testingInstructions": "Configura las variables de entorno TUYA_ACCESS_ID, TUYA_ACCESS_SECRET y TUYA_DEVICE_ID en AWS Lambda antes de probar.",
+      "category": "SMART_HOME",
+      "distributionCountries": ["ES"]
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {},
+        "interfaces": []
+      }
+    },
+    "manifestVersion": "1.0"
+  }
+}
