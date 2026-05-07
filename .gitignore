@@ -18,6 +18,23 @@ build/
 .venv/
 venv/
 
+# Paquetes instalados localmente (no subir al repo, Alexa los instala desde requirements.txt)
+*.dist-info/
+*.data/
+tinytuya/
+requests/
+certifi/
+charset_normalizer/
+colorama/
+cryptography/
+idna/
+pycparser/
+cffi/
+urllib3/
+bin/
+*.zip
+*.pyd
+
 # IDEs
 .vscode/settings.json
 .idea/
