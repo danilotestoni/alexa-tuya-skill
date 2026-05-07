@@ -1,0 +1,11 @@
+# Ejemplo de configuración local para pruebas
+# Copia este archivo a config.py y rellena tus valores REALES.
+# NUNCA subas config.py al repositorio (ya está en .gitignore).
+#
+# En producción (AWS Lambda) estas variables se configuran como
+# Environment Variables en la consola de Lambda, no en este archivo.
+
+TUYA_ACCESS_ID     = "TU_ACCESS_ID_AQUI"
+TUYA_ACCESS_SECRET = "TU_ACCESS_SECRET_AQUI"
+TUYA_DEVICE_ID     = "TU_DEVICE_ID_AQUI"
+TUYA_REGION        = "eu"   # eu | us | cn | in

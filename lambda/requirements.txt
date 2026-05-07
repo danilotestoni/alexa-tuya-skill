@@ -1,0 +1,3 @@
+# Dependencias para el AWS Lambda de la skill
+# Instalar con: pip install -r requirements.txt -t ./
+tinytuya>=1.15.0
