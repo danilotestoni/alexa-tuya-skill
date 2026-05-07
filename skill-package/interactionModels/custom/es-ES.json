@@ -1,7 +1,7 @@
 {
   "interactionModel": {
     "languageModel": {
-      "invocationName": "control de luces",
+      "invocationName": "control de bombillas",
       "intents": [
         {
           "name": "AMAZON.CancelIntent",
