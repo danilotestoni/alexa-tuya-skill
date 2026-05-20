@@ -20,6 +20,7 @@ import json
 import logging
 import os
 import time
+from typing import Optional
 
 import boto3
 
@@ -111,15 +112,23 @@ def _handle_turn_off(slots: dict) -> dict:
 
 
 def _handle_control(slots: dict) -> dict:
+    lamp         = TuyaLampClient()
     color_name   = _slot_value(slots.get("color"))
     brightness_s = _slot_value(slots.get("brightness"))
+    device_name  = _slot_value(slots.get("device_name"))
 
-    brightness: int | None = None
+    brightness: Optional[int] = None
     if brightness_s:
         try:
             brightness = max(1, min(100, int(float(brightness_s))))
         except ValueError:
             brightness = None
+
+    device_id = lamp.resolve_device(device_name)
+    if not device_id:
+        return _no_device_response(device_name)
+
+    target = f"la {device_name}" if device_name else "la lámpara"
 
     # ── Color + brillo combinados ─────────────────────────────────────────────
     if color_name and brightness is not None:
@@ -127,10 +136,10 @@ def _handle_control(slots: dict) -> dict:
             return _simple_response(f"No reconozco el color {color_name}.")
         commands = get_color_commands(color_name, brightness)
         commands.insert(0, {"code": "switch_led", "value": True})
-        ok = TuyaLampClient().apply_commands(commands)
+        ok = lamp.apply_commands(device_id, commands)
         speech = (
-            f"Poniendo la lámpara en color {color_name} al {brightness} por ciento."
-            if ok else "No pude aplicar los cambios."
+            f"Poniendo {target} en color {color_name} al {brightness} por ciento."
+            if ok else f"No pude aplicar los cambios en {target}."
         )
         return _simple_response(speech)
 
@@ -140,20 +149,20 @@ def _handle_control(slots: dict) -> dict:
             return _simple_response(f"No reconozco el color {color_name}.")
         commands = get_color_commands(color_name)
         commands.insert(0, {"code": "switch_led", "value": True})
-        ok = TuyaLampClient().apply_commands(commands)
+        ok = lamp.apply_commands(device_id, commands)
         speech = (
-            f"Poniendo la lámpara en color {color_name}."
-            if ok else "No pude cambiar el color."
+            f"Poniendo {target} en color {color_name}."
+            if ok else f"No pude cambiar el color de {target}."
         )
         return _simple_response(speech)
 
     # ── Solo brillo ───────────────────────────────────────────────────────────
     if brightness is not None:
         commands = get_brightness_commands(brightness)
-        ok = TuyaLampClient().apply_commands(commands)
+        ok = lamp.apply_commands(device_id, commands)
         speech = (
-            f"Brillo al {brightness} por ciento."
-            if ok else "No pude cambiar el brillo."
+            f"Brillo de {target} al {brightness} por ciento."
+            if ok else f"No pude cambiar el brillo de {target}."
         )
         return _simple_response(speech)
 
@@ -271,7 +280,7 @@ def _error_response(message: str) -> dict:
     return _simple_response(message)
 
 
-def _no_device_response(device_name: str | None) -> dict:
+def _no_device_response(device_name: Optional[str]) -> dict:
     if device_name:
         return _simple_response(
             f"No encontré ninguna lámpara llamada {device_name}. "
@@ -367,7 +376,7 @@ def _run_sunrise_worker(event: dict) -> None:
 # Resolución de slots (prioriza valores resueltos sobre valor bruto)
 # ──────────────────────────────────────────────────────────────────────────────
 
-def _slot_value(slot: dict | None) -> str | None:
+def _slot_value(slot: Optional[dict]) -> Optional[str]:
     """
     Extrae el valor de un slot dando prioridad a las resoluciones de entidad
     (ER_SUCCESS_MATCH) sobre el valor literal reconocido por ASR.

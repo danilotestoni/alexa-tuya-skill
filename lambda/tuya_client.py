@@ -21,6 +21,7 @@ Variables de entorno en AWS Lambda:
 import json
 import logging
 import os
+from typing import Optional
 
 import tinytuya
 
@@ -71,7 +72,7 @@ class TuyaLampClient:
     # Resolución de dispositivos
     # ------------------------------------------------------------------
 
-    def resolve_device(self, name: str | None) -> str | None:
+    def resolve_device(self, name: Optional[str]) -> Optional[str]:
         """
         Devuelve el device_id para el nombre pronunciado por el usuario.
         Sin nombre → usa TUYA_DEFAULT_DEVICE_ID.
@@ -96,7 +97,7 @@ class TuyaLampClient:
         # 3. Fallback al dispositivo por defecto
         return self._default_device_id or None
 
-    def _find_by_name_api(self, name_lower: str) -> str | None:
+    def _find_by_name_api(self, name_lower: str) -> Optional[str]:
         """Busca el dispositivo por nombre usando la API Tuya."""
         try:
             # Usar el método getdevices() de tinytuya, más compatible

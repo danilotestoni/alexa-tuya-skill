@@ -24,13 +24,15 @@
         }
       },
       "isAvailableWorldwide": false,
-      "testingInstructions": "Configura las variables de entorno TUYA_ACCESS_ID, TUYA_ACCESS_SECRET y TUYA_DEVICE_ID en AWS Lambda antes de probar.",
-      "category": "SMART_HOME",
+      "testingInstructions": "Configura las variables de entorno en AWS Lambda antes de probar: TUYA_ACCESS_ID, TUYA_ACCESS_SECRET, TUYA_REGION (eu/us/cn/in), TUYA_DEVICE_MAP (JSON nombre->id) y, opcionalmente, TUYA_DEFAULT_DEVICE_ID.",
+      "category": "UTILITIES",
       "distributionCountries": ["ES"]
     },
     "apis": {
       "custom": {
-        "endpoint": {},
+        "endpoint": {
+          "sourceDir": "lambda"
+        },
         "interfaces": []
       }
     },

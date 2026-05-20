@@ -6,6 +6,9 @@ lo que soluciona la limitación de las rutinas de Alexa que solo permiten
 un ajuste por acción.
 """
 
+from typing import Optional
+
+
 # Formato de preset:
 #   "description": texto para respuesta de voz
 #   "commands":    lista de dicts {code, value} para la API de Tuya
@@ -120,7 +123,7 @@ _ALIASES = {
 AVAILABLE_PRESETS = list(_PRESETS.keys())
 
 
-def get_preset(name: str) -> dict | None:
+def get_preset(name: str) -> Optional[dict]:
     """
     Devuelve el preset (description + commands) para el nombre dado,
     resolviendo aliases. Devuelve None si no existe.

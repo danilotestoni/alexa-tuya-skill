@@ -166,7 +166,7 @@
             {"name": {"value": "noche",      "synonyms": ["dormir", "nocturno", "buenas noches"]}},
             {"name": {"value": "lectura",    "synonyms": ["leer", "libro"]}}
           ]
-        }
+        },
         {
           "name": "LAMP_NAME",
           "values": [
